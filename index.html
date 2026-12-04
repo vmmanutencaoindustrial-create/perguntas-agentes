@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perguntas para a Júlia</title>
+<meta name="robots" content="noindex, nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Formulário de uma coluna, leitura estreita, blocos numerados por assunto. Cores e fonte da Never Settle. */
+  :root {
+    --fundo: #F2F7FF; --papel: #FFFFFF; --texto: #101A35; --apoio: #5B6785;
+    --marca: #2F67DE; --marca-forte: #03173A; --linha: #D5E1F7; --aviso: #B25E00; --ok: #0E8A3A;
+    --fonte: 'Poppins', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --fundo: #03173A; --papel: #0A2450; --texto: #EAF1FF; --apoio: #A9B8D8;
+      --marca: #7FA8FF; --marca-forte: #EAF1FF; --linha: #1D3A70; --aviso: #FFB45C; --ok: #5FD68A; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --fundo: #03173A; --papel: #0A2450; --texto: #EAF1FF; --apoio: #A9B8D8;
+    --marca: #7FA8FF; --marca-forte: #EAF1FF; --linha: #1D3A70; --aviso: #FFB45C; --ok: #5FD68A; color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fundo); color: var(--texto); font-family: var(--fonte); font-size: 16px; line-height: 1.55; }
+  main { max-width: 720px; margin: 0 auto; padding: 28px 16px 180px; display: flex; flex-direction: column; gap: 22px; }
+  .marca { font-size: 12px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--marca); }
+  h1 { font-size: 28px; line-height: 1.2; margin: 6px 0 10px; color: var(--marca-forte); text-wrap: balance; }
+  h2 { font-size: 19px; line-height: 1.3; margin: 0; color: var(--marca-forte); text-wrap: balance; }
+  p { margin: 0; }
+  .intro { color: var(--apoio); display: flex; flex-direction: column; gap: 8px; }
+  section { background: var(--papel); border: 1px solid var(--linha); border-radius: 14px; padding: 20px 18px; display: flex; flex-direction: column; gap: 18px; }
+  h2.parte { font-size: 15px; letter-spacing: .08em; text-transform: uppercase; color: var(--marca); margin: 14px 0 -8px; }
+  .cab { display: flex; gap: 12px; align-items: baseline; }
+  .letra { flex: none; width: 30px; height: 30px; border-radius: 8px; background: var(--marca); color: var(--papel); font-weight: 700; display: grid; place-items: center; font-size: 15px; }
+  .nota { font-size: 14px; color: var(--apoio); }
+  .q { display: flex; flex-direction: column; gap: 6px; }
+  .q label.t { font-weight: 600; }
+  .q .dica { font-size: 13.5px; color: var(--apoio); }
+  textarea, input[type="text"] { width: 100%; font: inherit; color: var(--texto); background: var(--fundo); border: 1px solid var(--linha); border-radius: 10px; padding: 10px 12px; }
+  textarea { min-height: 84px; resize: vertical; }
+  textarea:focus-visible, input:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid var(--marca); outline-offset: 2px; }
+  .ops { display: flex; flex-direction: column; gap: 8px; }
+  .op { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border: 1px solid var(--linha); border-radius: 10px; background: var(--fundo); cursor: pointer; }
+  .op input { margin-top: 5px; flex: none; width: 18px; height: 18px; accent-color: var(--marca); }
+  .op b { display: block; }
+  .op span { font-size: 13.5px; color: var(--apoio); }
+  .barra { position: fixed; left: 0; right: 0; bottom: 0; background: var(--papel); border-top: 1px solid var(--linha); }
+  .barra div { max-width: 720px; margin: 0 auto; padding: 12px 16px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .nuvem { font-size: 14px; color: var(--apoio); min-height: 1.2em; }
+  .nuvem.erro { color: var(--aviso); }
+  #recebidas[hidden] { display: none; }
+  #recebidas pre { white-space: pre-wrap; overflow-wrap: anywhere; font-family: inherit; font-size: 14px; line-height: 1.5; margin: 10px 0; }
+  #recebidas .item { border-top: 1px solid var(--linha); padding-top: 12px; margin-top: 12px; }
+  .cont { font-size: 14px; color: var(--apoio); font-variant-numeric: tabular-nums; margin-right: auto; }
+  button, a.bt { font: inherit; font-weight: 600; border-radius: 10px; padding: 10px 16px; cursor: pointer; text-decoration: none; border: 1px solid var(--marca); }
+  button.pri { background: var(--marca); color: var(--papel); }
+  a.bt { background: transparent; color: var(--marca); }
+  #msg { font-size: 14px; color: var(--ok); width: 100%; min-height: 1.2em; }
+  #msg.erro { color: var(--aviso); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="marca">Dois agentes comerciais · agência e contabilidade</div>
+    <h1>Perguntas para a Júlia</h1>
+    <div class="intro">
+      <p>Júlia, você pediu um link com perguntas diretas. São 60, em três partes: o agente da agência, o agente da contabilidade e o que é comum aos dois. Responda só o que souber e pule o resto.</p>
+      <p>As respostas ficam guardadas neste aparelho enquanto você escreve. No fim, toque em <b>Copiar respostas</b> e cole no WhatsApp para o Daniel.</p>
+      <p class="nuvem" id="nuvem" role="status"></p>
+    </div>
+  </header>
+  <section id="recebidas" hidden></section>
+  <div id="blocos"></div>
+</main>
+<div class="barra"><div>
+  <span class="cont" id="cont">0 de 60 respondidas</span>
+  <a class="bt" id="zap" href="https://wa.me/?text=" target="_blank" rel="noopener">Abrir no WhatsApp</a>
+  <button class="pri" id="copiar" type="button">Copiar respostas</button>
+  <span id="msg" role="status"></span>
+</div></div>
+
+<script>
+const BLOCOS = [
+ { parte: "Parte 1 · Agente da agência (Never Settle)", letra: "A", titulo: "Quem vamos procurar", nota: "Você escolheu começar por donos de munck e advogados.", qs: [
+   { id: "a1", t: "Advogados: de que área e de que tamanho?", d: "Exemplo: previdenciário, trabalhista, família, empresarial. Sozinho ou escritório com equipe. Em que cidades." },
+   { id: "a2", t: "O que oferecer primeiro ao advogado?", d: "Gestão de redes, tráfego ou site. A OAB limita a publicidade de advogado: não pode prometer resultado nem captar cliente de forma direta." },
+   { id: "a3", t: "Donos de munck: Brasil todo ou só algumas regiões?", d: "Já existe uma lista pronta de empresas pelo país." },
+   { id: "a4", t: "Quais clientes podemos citar pelo nome, e que resultado cada um teve?", d: "Um por linha. Só os que autorizaram ou que você tem certeza de que pode citar." },
+   { id: "a5", t: "Que tipo de cliente vocês não querem atender?" } ] },
+ { letra: "B", titulo: "Oferta e preço", nota: "Você já passou as faixas de preço de gestão, tráfego e site.", qs: [
+   { id: "b1", t: "O que entra na gestão por esse valor?", d: "Quantos posts, stories e vídeos por semana, relatório, reunião." },
+   { id: "b2", t: "No tráfego, a verba de anúncio é à parte? Qual o mínimo que vocês recomendam?" },
+   { id: "b3", t: "O site: o que inclui, em quanto tempo fica pronto e como o cliente paga?" },
+   { id: "b4", t: "Contrato mínimo de 3 meses: confirma? Tem taxa de entrada ou multa?" },
+   { id: "b5", t: "Existe uma oferta barata de entrada para quem não consegue pagar mensalidade? Por quanto?", d: "Exemplo: uma página simples." } ] },
+ { letra: "C", titulo: "Jeito de falar", qs: [
+   { id: "c1", t: "Como vocês se apresentam? Escreva a frase do jeito que falam." },
+   { id: "c2", t: "Tom da conversa", d: "Formal ou informal. Você ou senhor. Com ou sem emoji. Áudio pode?" },
+   { id: "c3", t: "Palavras que vocês sempre usam, e palavras que o agente nunca deve usar." },
+   { id: "c4", t: "Cole uma ou duas mensagens de verdade que já funcionaram com cliente.", d: "Pode apagar nome e telefone." },
+   { id: "c5", t: "Quais objeções vocês mais ouvem, e como respondem?", d: "Exemplo: está caro, já tenho quem faça, meu sobrinho faz, já tentei e não deu certo." } ] },
+ { letra: "D", titulo: "A isca da primeira mensagem", nota: "Você pediu uma lista para decidir antes de começar. Nenhuma foi testada na Never Settle ainda, e não existe pesquisa independente dizendo qual ganha. A proposta é testar duas de cada vez, com o mesmo tipo de cliente.", qs: [
+   { id: "d1", t: "Marque as duas que você testaria primeiro.", ops: [
+     ["Dado verdadeiro + pergunta", "Mensagem curta que cita algo que vimos do negócio dele e termina com uma pergunta fácil. Sem vender nada."],
+     ["Diagnóstico de um problema só", "Um texto curto mostrando o ponto que mais faz ele perder cliente."],
+     ["Uma pessoa se apresentando", "Áudio ou vídeo curto do Erick, da Júlia ou do Daniel, com nome e rosto. Foi a sua ideia."],
+     ["Vídeo de 1 minuto sobre o perfil dele", "Alguém da equipe grava a tela mostrando o Instagram ou o site do lead e comenta."],
+     ["Caso de cliente parecido", "Contar em duas linhas o que foi feito para um cliente do mesmo ramo."],
+     ["Material pronto do ramo", "Um guia curto em PDF, por exemplo o que a OAB permite no Instagram do advogado."],
+     ["Prévia de site pronta", "Montar uma amostra de página antes de vender. Dá trabalho por lead, então só para quem tem site ruim."] ] },
+   { id: "d2", t: "Quem aparece como a pessoa da agência nas mensagens? Topa gravar áudio ou vídeo?" },
+   { id: "d3", t: "Para advogado, o que você acha que chama atenção e leva para a call?" } ] },
+ { letra: "E", titulo: "Insistência (follow-up)", nota: "Você pediu um método para não perder cliente. Quanto mais mensagens sem resposta no WhatsApp, maior o risco de a pessoa bloquear e o número cair. Por isso as opções alternam os canais.", qs: [
+   { id: "e1", t: "Qual ritmo você prefere?", ops: [
+     ["4 contatos em 14 dias", "Dia 0, dia 3, dia 7 e dia 14. WhatsApp no primeiro, depois e-mail ou Instagram, e uma última mensagem de despedida."],
+     ["3 contatos em 7 dias", "Mais curto e mais seguro para o número. Dia 0, dia 3 e dia 7."],
+     ["6 contatos em 21 dias", "Mais insistente. Só com canais alternados e uma ligação no meio."] ] },
+   { id: "e2", t: "Depois da última tentativa: para de vez, ou volta a procurar em 60 ou 90 dias?" },
+   { id: "e3", t: "Em que dias e horários mandar mensagem?" } ] },
+ { letra: "F", titulo: "A call com o Erick", nota: "Você definiu: sem call, sem venda. O agente trabalha para marcar essa conversa.", qs: [
+   { id: "f1", t: "Dias e horários em que o Erick atende, duração da call e por onde ela acontece.", d: "Exemplo: Google Meet, vídeo no WhatsApp ou ligação." },
+   { id: "f2", t: "O que o agente precisa descobrir antes de marcar?", d: "Exemplo: se a pessoa decide sozinha, se já investe em divulgação, quanto pode pagar." },
+   { id: "f3", t: "Quem não vale uma call?" },
+   { id: "f4", t: "No começo, quem lê e aprova as mensagens antes de sair? Quantas por dia essa pessoa consegue aprovar?" } ] },
+ { letra: "G", titulo: "Operação", qs: [
+   { id: "g1", t: "O número de WhatsApp que você passou é só da agência? É WhatsApp comum ou Business? Há quanto tempo está em uso?" },
+   { id: "g2", t: "A VPS que você já tem: de qual empresa é, e quem tem acesso?" },
+   { id: "g3", t: "Qual e-mail a agência vai usar para enviar mensagens?" },
+   { id: "g4", t: "Sobre a agência, faltou alguma coisa que eu deveria saber?" } ] },
+ { parte: "Parte 2 · Agente da contabilidade", letra: "H", titulo: "O escritório de contabilidade", nota: "Este segundo agente oferece os serviços do seu escritório de contabilidade. Ele explica as coisas e, para quem não sabe, mostra por que isso importa.", qs: [
+   { id: "h1", t: "Qual é o nome do seu escritório e quem assina como contador responsável?", d: "É o nome que vai aparecer nas mensagens." },
+   { id: "h2", t: "Quais serviços o agente deve oferecer primeiro?", ops: [
+     ["Abrir empresa", "Tirar o CNPJ e deixar tudo regular para começar."],
+     ["Sair do MEI", "Passar de MEI para microempresa quando o faturamento cresce."],
+     ["Contabilidade do mês", "Impostos, notas e obrigações de todo mês."],
+     ["Folha e funcionários", "Admissão, folha de pagamento, férias e rescisão."],
+     ["Imposto de renda da pessoa física", "Declaração anual."],
+     ["Regularizar pendência", "Dívida, CNPJ com problema, declaração atrasada."],
+     ["Pagar menos imposto dentro da lei", "Rever o enquadramento da empresa."],
+     ["Financeiro terceirizado", "Contas a pagar, contas a receber e fluxo de caixa."] ] },
+   { id: "h3", t: "Atende só na sua cidade ou online para o Brasil todo?" },
+   { id: "h4", t: "Quantos clientes novos por mês o escritório consegue receber?" },
+   { id: "h5", t: "O que diferencia vocês de outro contador?" } ] },
+ { letra: "I", titulo: "Quem procurar na contabilidade", qs: [
+   { id: "i1", t: "Qual é o cliente ideal?", d: "Exemplo: MEI, autônomo, advogado ou médico, comércio, indústria, prestador de serviço." },
+   { id: "i2", t: "Que sinais mostram que a pessoa precisa de contador agora?", d: "Exemplo: abriu empresa há pouco, MEI perto do limite, contratou funcionário, recebeu notificação." },
+   { id: "i3", t: "Quem vocês não querem atender?" },
+   { id: "i4", t: "Os clientes da agência e os contatos de munck e advogados também podem receber a oferta de contabilidade?" },
+   { id: "i5", t: "Por onde esse agente aborda, e de onde vem a lista de contatos?", d: "Exemplo: WhatsApp, e-mail, Instagram. Lista de empresas abertas há pouco, indicação, contatos que o escritório já tem." },
+   { id: "i6", t: "Quais clientes da contabilidade podemos citar pelo nome, e que resultado cada um teve?", d: "Só os que autorizaram ou que você tem certeza de que pode citar." } ] },
+ { letra: "J", titulo: "Preço da contabilidade", qs: [
+   { id: "j1", t: "Qual a faixa de mensalidade para cada tipo de cliente?", d: "Exemplo: MEI, empresa do Simples sem funcionário, empresa com funcionários." },
+   { id: "j2", t: "Quanto custa abrir empresa? E a declaração de imposto de renda?" },
+   { id: "j3", t: "Tem contrato, fidelidade ou taxa de entrada? Como o cliente paga?" },
+   { id: "j4", t: "O agente pode falar preço na conversa, ou só na call?" } ] },
+ { letra: "K", titulo: "Explicar e mostrar a importância", nota: "O Daniel pediu que esse agente explique as coisas e mostre a importância para quem não sabe. Estas respostas viram o que ele sabe ensinar.", qs: [
+   { id: "k1", t: "Quais são as cinco dúvidas que as pessoas mais têm, e como vocês respondem cada uma?" },
+   { id: "k2", t: "Para quem acha que não precisa de contador: que argumentos vocês usam?", d: "Exemplo: multa, CNPJ bloqueado, imposto pago a mais, perder o MEI." },
+   { id: "k3", t: "O que o agente nunca pode responder sozinho?", d: "Exemplo: quanto de imposto a pessoa vai pagar, o que fazer com uma dívida, qualquer orientação que dependa de ver documento." },
+   { id: "k4", t: "O conselho de contabilidade tem regras sobre propaganda e abordagem de cliente? O que o agente precisa respeitar?" },
+   { id: "k5", t: "O jeito de falar com esse público muda em relação ao da agência? Como?" } ] },
+ { letra: "L", titulo: "Isca e insistência na contabilidade", nota: "Mesma lógica da agência: testar duas de cada vez. Nenhuma foi testada ainda.", qs: [
+   { id: "l1", t: "Marque as duas iscas que você testaria primeiro.", ops: [
+     ["Dado verdadeiro + pergunta", "Cita algo real da empresa dele, como a data de abertura do CNPJ, e termina com uma pergunta fácil."],
+     ["Conversa gratuita de 10 minutos", "Um diagnóstico rápido da situação da empresa, sem compromisso."],
+     ["Aviso de prazo", "Lembrar de uma obrigação que está para vencer e oferecer ajuda."],
+     ["Guia curto em PDF", "Por exemplo: o que muda quando o MEI passa do limite."],
+     ["Conta rápida de imposto", "Mostrar quanto ele pagaria em cada tipo de empresa, com os números que ele informar."],
+     ["Uma pessoa se apresentando", "Áudio ou vídeo curto do contador, com nome e rosto."],
+     ["Caso de cliente parecido", "Contar em duas linhas o que foi resolvido para alguém do mesmo ramo."] ] },
+   { id: "l2", t: "O ritmo de follow-up é o mesmo da agência, ou diferente? Qual?" },
+   { id: "l3", t: "Quais objeções vocês mais ouvem na contabilidade, e como respondem?", d: "Exemplo: já tenho contador, está caro, sou MEI e não preciso, meu contador é da família." } ] },
+ { letra: "M", titulo: "A conversa de fechamento da contabilidade", qs: [
+   { id: "m1", t: "Quem faz a call da contabilidade, em que dias e horários, e por onde?" },
+   { id: "m2", t: "O que o agente precisa descobrir antes de marcar?", d: "Exemplo: faturamento, número de funcionários, tipo de empresa, se já tem contador." },
+   { id: "m3", t: "Que documentos pedir depois que a pessoa diz sim?" } ] },
+ { parte: "Parte 3 · Os dois agentes juntos", letra: "N", titulo: "Como os dois convivem", qs: [
+   { id: "n1", t: "Os dois agentes usam o mesmo número de WhatsApp e o mesmo nome, ou cada um tem o seu?" },
+   { id: "n2", t: "A mesma pessoa pode receber as duas ofertas? Qual vem primeiro?" },
+   { id: "n3", t: "Quem aprova as mensagens de cada agente no começo?" },
+   { id: "n4", t: "Qual dos dois agentes deve ficar pronto primeiro?" },
+   { id: "n5", t: "Faltou alguma coisa que eu deveria saber?" } ] }
+];
+const CHAVE = "nsd-perguntas-julia-v1";
+let dados = {};
+try { dados = JSON.parse(localStorage.getItem(CHAVE) || "{}") || {}; } catch (e) { dados = {}; }
+const el = (tag, attrs, filhos) => { const n = document.createElement(tag); for (const k in (attrs || {})) { if (k === "text") n.textContent = attrs[k]; else n.setAttribute(k, attrs[k]); } (filhos || []).forEach(f => n.appendChild(f)); return n; };
+const raiz = document.getElementById("blocos"); raiz.style.display = "flex"; raiz.style.flexDirection = "column"; raiz.style.gap = "22px";
+let total = 0;
+BLOCOS.forEach(b => {
+  if (b.parte) raiz.appendChild(el("h2", { class: "parte", text: b.parte }));
+  const sec = el("section", { "aria-labelledby": "h-" + b.letra }, [
+    el("div", { class: "cab" }, [el("span", { class: "letra", text: b.letra }), el("h2", { id: "h-" + b.letra, text: b.titulo })]) ]);
+  if (b.nota) sec.appendChild(el("p", { class: "nota", text: b.nota }));
+  b.qs.forEach(q => {
+    total++;
+    const caixa = el("div", { class: "q" }, [el("label", { class: "t", for: q.ops ? q.id + "-obs" : q.id, text: q.t })]);
+    if (q.d) caixa.appendChild(el("span", { class: "dica", text: q.d }));
+    if (q.ops) {
+      const lista = el("div", { class: "ops" });
+      q.ops.forEach((o, i) => {
+        const cb = el("input", { type: "checkbox", id: q.id + "-" + i, "data-q": q.id, "data-rotulo": o[0] });
+        if ((dados[q.id + "-ops"] || []).includes(o[0])) cb.checked = true;
+        lista.appendChild(el("label", { class: "op", for: q.id + "-" + i }, [cb, el("div", {}, [el("b", { text: o[0] }), el("span", { text: o[1] })])]));
+      });
+      caixa.appendChild(lista);
+      const obs = el("input", { type: "text", id: q.id + "-obs", placeholder: "Comentário, se quiser" }); obs.value = dados[q.id + "-obs"] || ""; caixa.appendChild(obs);
+    } else {
+      const ta = el("textarea", { id: q.id }); ta.value = dados[q.id] || ""; caixa.appendChild(ta);
+    }
+    sec.appendChild(caixa);
+  });
+  raiz.appendChild(sec);
+});
+function coletar() {
+  const d = {};
+  BLOCOS.forEach(b => b.qs.forEach(q => {
+    if (q.ops) {
+      d[q.id + "-ops"] = [...document.querySelectorAll('input[data-q="' + q.id + '"]:checked')].map(c => c.getAttribute("data-rotulo"));
+      d[q.id + "-obs"] = document.getElementById(q.id + "-obs").value.trim();
+    } else d[q.id] = document.getElementById(q.id).value.trim();
+  }));
+  return d;
+}
+function texto(d) {
+  const linhas = ["RESPOSTAS DA JÚLIA - agentes da agência e da contabilidade", ""];
+  BLOCOS.forEach(b => {
+    const parte = [];
+    b.qs.forEach(q => {
+      let r = q.ops ? [(d[q.id + "-ops"] || []).join("; "), d[q.id + "-obs"]].filter(Boolean).join(" | ") : d[q.id];
+      if (r) parte.push(q.id.toUpperCase() + ". " + q.t + "\n" + r);
+    });
+    if (parte.length) linhas.push("== " + b.letra + ". " + b.titulo + " ==", parte.join("\n\n"), "");
+  });
+  return linhas.join("\n");
+}
+function respondidas(d) {
+  let n = 0;
+  BLOCOS.forEach(b => b.qs.forEach(q => { if (q.ops ? ((d[q.id + "-ops"] || []).length || d[q.id + "-obs"]) : d[q.id]) n++; }));
+  return n;
+}
+const msg = document.getElementById("msg");
+function atualizar() {
+  const d = coletar();
+  try { localStorage.setItem(CHAVE, JSON.stringify(d)); } catch (e) {}
+  document.getElementById("cont").textContent = respondidas(d) + " de " + total + " respondidas";
+  const t = texto(d);
+  document.getElementById("zap").href = "https://wa.me/?text=" + encodeURIComponent(t.length > 3000 ? "Respondi as perguntas do agente comercial. Vou colar as respostas na próxima mensagem." : t);
+}
+document.addEventListener("input", () => { atualizar(); agendar(); });
+document.getElementById("zap").addEventListener("click", () => {
+  const t = texto(coletar());
+  if (t.length <= 3000) return;
+  navigator.clipboard.writeText(t).then(
+    () => { msg.className = ""; msg.textContent = "As respostas são longas e já foram copiadas. No WhatsApp, escolha o Daniel e cole na conversa."; },
+    () => { msg.className = "erro"; msg.textContent = "As respostas são longas. Volte aqui, toque em Copiar respostas e cole no WhatsApp."; });
+});
+document.getElementById("copiar").addEventListener("click", async () => {
+  const d = coletar();
+  if (!respondidas(d)) { msg.className = "erro"; msg.textContent = "Ainda não há resposta para copiar."; return; }
+  try { await navigator.clipboard.writeText(texto(d)); msg.className = ""; msg.textContent = "Respostas copiadas. Agora cole no WhatsApp para o Daniel."; }
+  catch (e) { msg.className = "erro"; msg.textContent = "O aparelho não deixou copiar. Use o botão Abrir no WhatsApp ou mande foto das respostas."; }
+});
+atualizar();
+
+/* Guardar as respostas fora do aparelho. Só funciona quando a pessoa abre o link com conta do Claude
+   e com permissão para escrever; em qualquer outro caso a página segue como antes (copiar e colar). */
+const nuvemEl = document.getElementById("nuvem");
+const SEM = "Neste acesso as respostas ficam só neste aparelho. No fim, toque em Copiar respostas e mande para o Daniel.";
+let docRef = null, salvoStr = "", gravando = false, denovo = false, tempo = null, podeGravar = true;
+function avisoNuvem(t, erro) { nuvemEl.textContent = t; nuvemEl.className = erro ? "nuvem erro" : "nuvem"; }
+function preencher(d) {
+  BLOCOS.forEach(b => b.qs.forEach(q => {
+    if (q.ops) {
+      const marcadas = Array.isArray(d[q.id + "-ops"]) ? d[q.id + "-ops"] : [];
+      document.querySelectorAll('input[data-q="' + q.id + '"]').forEach(c => { c.checked = marcadas.includes(c.getAttribute("data-rotulo")); });
+      document.getElementById(q.id + "-obs").value = typeof d[q.id + "-obs"] === "string" ? d[q.id + "-obs"] : "";
+    } else document.getElementById(q.id).value = typeof d[q.id] === "string" ? d[q.id] : "";
+  }));
+}
+async function gravar() {
+  if (!docRef || !podeGravar) return;
+  if (gravando) { denovo = true; return; }
+  const d = coletar(), s = JSON.stringify(d);
+  if (s === salvoStr || (!salvoStr && !respondidas(d))) return;
+  gravando = true;
+  try {
+    await docRef.set({ r: d, n: respondidas(d), total: total, em: new Date().toISOString() });
+    salvoStr = s;
+    avisoNuvem("Respostas salvas. O Daniel consegue ver o que você escreveu e a hora em que salvou.");
+  } catch (e) {
+    if (e && e.code === "invalid_argument") { podeGravar = false; avisoNuvem(SEM); }
+    else avisoNuvem("Não deu para salvar agora. Suas respostas continuam neste aparelho; tento de novo quando você escrever mais.", true);
+  }
+  gravando = false;
+  if (denovo) { denovo = false; gravar(); }
+}
+function agendar() { if (!docRef) return; clearTimeout(tempo); tempo = setTimeout(gravar, 1500); }
+async function mostrarRecebidas(db, uid) {
+  let q;
+  try { q = await db.collection("respostas").get(); } catch (e) { return; }
+  const caixa = document.getElementById("recebidas");
+  caixa.textContent = "";
+  caixa.appendChild(el("div", { class: "cab" }, [el("span", { class: "letra", text: "✓" }), el("h2", { text: "Respostas recebidas" })]));
+  caixa.appendChild(el("p", { class: "nota", text: "Só você, dono do link, vê esta parte. Ela é lida quando a página abre: recarregue para ver o que chegou depois." }));
+  const docs = q.docs.filter(s => s.exists);
+  if (!docs.length) caixa.appendChild(el("p", { class: "nota", text: "Ainda não chegou nenhuma resposta." }));
+  docs.forEach(s => {
+    const v = s.data() || {};
+    const quando = typeof v.em === "string" && !isNaN(Date.parse(v.em)) ? new Date(v.em).toLocaleString("pt-BR") : "sem data";
+    const quem = s.id === uid ? "Preenchidas por você" : "Preenchidas por quem você convidou";
+    const pre = el("pre", { text: texto(v.r && typeof v.r === "object" ? v.r : {}) });
+    const bt = el("button", { class: "bt", type: "button", text: "Copiar estas respostas" });
+    bt.addEventListener("click", () => navigator.clipboard.writeText(pre.textContent).then(() => { bt.textContent = "Copiado"; }, () => { bt.textContent = "Não deu para copiar"; }));
+    caixa.appendChild(el("div", { class: "item" }, [el("p", { class: "nota", text: quem + " · " + (Number(v.n) || 0) + " de " + total + " respondidas · salvo em " + quando }), pre, bt]));
+  });
+  caixa.hidden = false;
+}
+(async () => {
+  if (!window.claude || typeof window.claude.use !== "function") { avisoNuvem(SEM); return; }
+  let db = null, user = null, uid = null;
+  try { [db, user] = await Promise.all([window.claude.use("db"), window.claude.use("user")]); uid = user ? await user.id() : null; } catch (e) {}
+  if (!db || !uid) { avisoNuvem(SEM); return; }
+  try { docRef = db.doc("respostas/" + uid); } catch (e) { docRef = null; avisoNuvem(SEM); return; }
+  avisoNuvem("Conferindo se já há respostas salvas…");
+  let snap = null;
+  try { snap = await Promise.race([docRef.get(), new Promise((_, nao) => setTimeout(() => nao({ code: "tempo" }), 10000))]); } catch (e) {}
+  const guardado = snap && snap.exists ? (snap.data() || {}).r : null;
+  if (guardado && typeof guardado === "object" && !respondidas(coletar())) {
+    preencher(guardado); salvoStr = JSON.stringify(coletar()); atualizar();
+    avisoNuvem("Suas respostas salvas foram carregadas. O que você mudar é salvo sozinho.");
+  } else if (respondidas(coletar())) gravar();
+  else avisoNuvem("Com este acesso, o que você escrever é salvo sozinho e o Daniel consegue ver.");
+  let dono = false; try { dono = !!(await user.isOwner()); } catch (e) {}
+  if (dono) mostrarRecebidas(db, uid);
+})();
+</script>
+</body>
+</html>
